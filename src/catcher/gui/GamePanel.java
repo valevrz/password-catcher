@@ -325,6 +325,7 @@ public class GamePanel extends JPanel implements GameEventListener {
 
     @Override
     public void onSoundRequested(String soundType) {
-        soundPlayer.playSound(soundType + ".wav");
+        // Die Power-Up-Musik startet in onPowerUpTriggered; als Effekt würde sie 16 s weiterlaufen.
+        if (!"powerup".equals(soundType)) soundPlayer.playSound(soundType + ".wav");
     }
 }

@@ -63,6 +63,7 @@ public class SoundPlayer {
         musicGeneration++;
         if (musicClip != null) {
             musicClip.stop();
+            musicClip.flush();   // bereits gepufferten Ton verwerfen
             musicClip.close();
             musicClip = null;
         }
@@ -99,6 +100,7 @@ public class SoundPlayer {
         try (InputStream raw = SoundPlayer.class.getResourceAsStream("/sounds/" + fileName)) {
             if (raw != null) data = raw.readAllBytes();
         }
+        if (data == null) System.err.println("Sounddatei fehlt im Klassenpfad: /sounds/" + fileName);
         cache.put(fileName, data);
         return data;
     }
