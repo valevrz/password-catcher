@@ -65,7 +65,7 @@ public class GamePanel extends JPanel implements GameEventListener {
 
     void startLoop() {
         timer.start();
-        soundPlayer.startMusic("game.mp3");
+        soundPlayer.startMusic("game.wav");
         requestFocusInWindow();
     }
 
@@ -301,9 +301,9 @@ public class GamePanel extends JPanel implements GameEventListener {
     @Override public void onStreakUpdated(int streak) { }
     @Override public void onLifeLost(int remainingLives) { flashTicks = FLASH_TICKS; }
     @Override public void onPowerUpTriggered(int durationSeconds) {
-        soundPlayer.startMusic("powerup.mp3");
+        soundPlayer.startMusic("powerup.wav");
     }
-    @Override public void onPowerUpEnded() { soundPlayer.startMusic("game.mp3"); }
+    @Override public void onPowerUpEnded() { soundPlayer.startMusic("game.wav"); }
 
     @Override
     public void onPasswordCaught(Password password) {
